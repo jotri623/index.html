@@ -1,21 +1,25 @@
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>JVM 2026 Registration</title>
 
 <style>
 
-body{
+*{
+box-sizing:border-box;
 font-family:Arial;
-background:#f4f7fb;
-margin:0;
-padding:0;
 }
 
-.wrap{
+body{
+margin:0;
+background:#f4f7fb;
+}
+
+.container{
 max-width:900px;
 margin:auto;
 padding:30px;
@@ -25,7 +29,39 @@ padding:30px;
 background:white;
 padding:30px;
 border-radius:20px;
-box-shadow:0 10px 25px rgba(0,0,0,0.08);
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.badge{
+background:#2563eb;
+color:white;
+padding:8px 14px;
+border-radius:30px;
+font-size:13px;
+}
+
+.progress{
+display:flex;
+gap:10px;
+margin-bottom:25px;
+}
+
+.bar{
+flex:1;
+height:10px;
+border-radius:20px;
+background:#ddd;
+}
+
+.bar.active{
+background:#2563eb;
 }
 
 .step{
@@ -36,27 +72,67 @@ display:none;
 display:block;
 }
 
+label{
+font-weight:bold;
+font-size:14px;
+}
+
 input,select,textarea{
 width:100%;
 padding:12px;
 border-radius:10px;
 border:1px solid #ddd;
-margin-top:5px;
+margin-top:6px;
 margin-bottom:15px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.full{
+grid-column:1/-1;
+}
+
+.race{
+border:1px solid #ddd;
+padding:15px;
+border-radius:12px;
+margin-bottom:10px;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+}
+
+.race:hover{
+border-color:#2563eb;
+}
+
+.summary{
+background:#f8fafc;
+padding:20px;
+border-radius:15px;
+border:1px solid #eee;
 }
 
 .actions{
 display:flex;
 justify-content:space-between;
-margin-top:20px;
+margin-top:25px;
 }
 
 button{
-padding:12px 20px;
+padding:14px 20px;
 border:none;
 border-radius:10px;
 font-weight:bold;
 cursor:pointer;
+}
+
+.prev{
+background:#e5e7eb;
 }
 
 .next{
@@ -64,42 +140,37 @@ background:#2563eb;
 color:white;
 }
 
-.prev{
-background:#e5e7eb;
-}
-
 .submit{
 background:#16a34a;
 color:white;
 }
 
-.progress{
-display:flex;
-margin-bottom:25px;
-gap:10px;
+.qr{
+text-align:center;
 }
 
-.bar{
-flex:1;
-height:8px;
-background:#ddd;
-border-radius:20px;
-}
-
-.bar.active{
-background:#2563eb;
+.qr img{
+width:220px;
 }
 
 </style>
+
 </head>
 
 <body>
 
-<div class="wrap">
+<div class="container">
 
 <div class="card">
 
-<h2>Jakarta Velocity Marathon 2026</h2>
+<div class="header">
+<div>
+<h2>JVM 2026</h2>
+<small>Jakarta Velocity Marathon</small>
+</div>
+
+<div class="badge">Registration</div>
+</div>
 
 <div class="progress">
 <div class="bar active"></div>
@@ -108,60 +179,74 @@ background:#2563eb;
 <div class="bar"></div>
 </div>
 
-<form id="regForm">
+<form id="form">
 
 <!-- STEP 1 -->
+
 <div class="step active">
 
 <h3>Personal Information</h3>
 
+<div class="grid">
+
+<div>
 <label>Full Name</label>
-<input type="text" required>
+<input type="text" id="name" required>
+</div>
 
-<label>WhatsApp Number</label>
-<input type="tel" required>
+<div>
+<label>WhatsApp</label>
+<input type="tel" id="wa" required>
+</div>
 
+<div>
 <label>Email</label>
 <input type="email" required>
+</div>
 
+<div>
 <label>Date of Birth</label>
 <input type="date" required>
+</div>
 
-<label>Gender</label>
-<select required>
-<option value="">Choose</option>
-<option>Male</option>
-<option>Female</option>
-</select>
+<div class="full">
+<label>Address</label>
+<textarea required></textarea>
+</div>
 
 </div>
 
+</div>
 
 <!-- STEP 2 -->
+
 <div class="step">
 
 <h3>Race Category</h3>
 
+<div class="race">
 <label>
-<input type="radio" name="race" required>
-5K Fun Run - Rp250.000
+<input type="radio" name="race" value="5K Fun Run - Rp250000">
+5K Fun Run
 </label>
+<b>Rp250.000</b>
+</div>
 
-<br><br>
-
+<div class="race">
 <label>
-<input type="radio" name="race">
-10K - Rp350.000
+<input type="radio" name="race" value="10K - Rp350000">
+10K
 </label>
+<b>Rp350.000</b>
+</div>
 
-<br><br>
-
+<div class="race">
 <label>
-<input type="radio" name="race">
-Full Marathon - Rp500.000
+<input type="radio" name="race" value="Full Marathon - Rp500000">
+Full Marathon
 </label>
-
-<br><br>
+<b>Rp500.000</b>
+</div>
 
 <label>Shirt Size</label>
 <select required>
@@ -174,21 +259,20 @@ Full Marathon - Rp500.000
 
 </div>
 
-
 <!-- STEP 3 -->
+
 <div class="step">
 
 <h3>Emergency Contact</h3>
 
-<label>Emergency Name</label>
-<input type="text" required>
+<label>Contact Name</label>
+<input type="text">
 
-<label>Emergency Phone</label>
-<input type="tel" required>
+<label>Phone Number</label>
+<input type="tel">
 
 <label>Blood Type</label>
-<select required>
-<option value="">Choose</option>
+<select>
 <option>A</option>
 <option>B</option>
 <option>AB</option>
@@ -200,22 +284,39 @@ Full Marathon - Rp500.000
 
 </div>
 
-
 <!-- STEP 4 -->
+
 <div class="step">
 
 <h3>Payment</h3>
 
-<p>Silakan lakukan pembayaran ke QRIS berikut:</p>
+<div class="summary">
 
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PAYMENT" width="200">
+<p><b>Nama:</b> <span id="sumName"></span></p>
 
-<p>Upload bukti pembayaran:</p>
+<p><b>Kategori:</b> <span id="sumRace"></span></p>
+
+<p><b>No Registrasi:</b> <span id="reg"></span></p>
+
+</div>
+
+<br>
+
+<div class="qr">
+
+<p>Scan QR untuk pembayaran</p>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=JVM2026PAYMENT">
+
+</div>
+
+<br>
+
+<label>Upload Bukti Transfer</label>
 
 <input type="file" required>
 
 </div>
-
 
 <div class="actions">
 
@@ -230,74 +331,109 @@ Full Marathon - Rp500.000
 </div>
 </div>
 
-
 <script>
 
-let currentStep = 0;
+let step=0
 
-const steps = document.querySelectorAll(".step")
-const bars = document.querySelectorAll(".bar")
+const steps=document.querySelectorAll(".step")
+const bars=document.querySelectorAll(".bar")
 
-const nextBtn = document.getElementById("nextBtn")
-const prevBtn = document.getElementById("prevBtn")
+const next=document.getElementById("nextBtn")
+const prev=document.getElementById("prevBtn")
 
 function showStep(n){
 
-steps.forEach((step,i)=>{
-step.classList.remove("active")
-if(i==n){
-step.classList.add("active")
+steps.forEach((s,i)=>{
+
+s.classList.remove("active")
+
+if(i===n){
+s.classList.add("active")
 }
+
 })
 
-bars.forEach((bar,i)=>{
-bar.classList.remove("active")
+bars.forEach((b,i)=>{
+
+b.classList.remove("active")
+
 if(i<=n){
-bar.classList.add("active")
+b.classList.add("active")
 }
+
 })
 
-prevBtn.style.display = n==0 ? "none" : "inline-block"
-
-if(n==steps.length-1){
-nextBtn.textContent="Submit"
-nextBtn.classList.remove("next")
-nextBtn.classList.add("submit")
+if(n===0){
+prev.style.display="none"
 }else{
-nextBtn.textContent="Berikutnya"
+prev.style.display="inline-block"
 }
 
-}
+if(n===steps.length-1){
 
-nextBtn.addEventListener("click",function(){
+next.textContent="Submit"
+next.classList.remove("next")
+next.classList.add("submit")
 
-if(currentStep < steps.length-1){
-
-currentStep++
-
-showStep(currentStep)
+generateSummary()
 
 }else{
 
-document.getElementById("regForm").submit()
+next.textContent="Berikutnya"
 
 }
 
-})
+}
 
-prevBtn.addEventListener("click",function(){
+next.onclick=function(){
 
-if(currentStep>0){
+if(step<steps.length-1){
 
-currentStep--
+step++
 
-showStep(currentStep)
+showStep(step)
+
+}else{
+
+alert("Registrasi berhasil!")
 
 }
 
-})
+}
 
-showStep(currentStep)
+prev.onclick=function(){
+
+if(step>0){
+
+step--
+
+showStep(step)
+
+}
+
+}
+
+function generateSummary(){
+
+document.getElementById("sumName").innerText =
+document.getElementById("name").value
+
+const race =
+document.querySelector('input[name="race"]:checked')
+
+if(race){
+
+document.getElementById("sumRace").innerText =
+race.value
+
+}
+
+document.getElementById("reg").innerText =
+"JVM-"+Math.floor(Math.random()*90000+10000)
+
+}
+
+showStep(step)
 
 </script>
 
